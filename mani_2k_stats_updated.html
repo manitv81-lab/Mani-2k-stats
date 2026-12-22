@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MANI 2K STATS</title>
+<style>
+:root{--bg:#090d16;--panel:#111827;--panel2:#172235;--line:#263449;--muted:#9aabc2;--text:#f3f6fb;--blue:#58a6ff;--gold:#f5bd4f;--green:#43d19e;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a3151 0,transparent 42%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:24px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:25px;font-weight:900;letter-spacing:1px}.brand span{color:var(--blue)}.sub{color:var(--muted);font-size:12px;margin-top:6px}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:#07111f}button.secondary{background:#25354c;color:var(--text)}button.danger{background:#4a2430;color:#ffb5c0}button.small{padding:7px 10px;font-size:12px}
+.hero{margin:22px 0;background:linear-gradient(120deg,#152a45,#172033);border:1px solid #2c4564;border-radius:18px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.hero h1{font-size:22px;margin:0 0 7px}.hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}.scorebig{font-size:42px;font-weight:900;color:var(--gold)}.scorebig small{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.card h2{font-size:17px;margin:0 0 16px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px}.field input{width:100%;background:#0b1220;color:var(--text);border:1px solid #304057;border-radius:9px;padding:11px;outline:none;min-width:0}.field input:focus{border-color:var(--blue)}.sectionlabel{font-size:12px;color:var(--blue);margin:17px 0 10px;font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}th{color:var(--muted);font-weight:600}td:first-child,th:first-child{text-align:right}.rank{color:var(--gold);font-weight:900}.pill{padding:4px 8px;border-radius:20px;font-weight:800;font-size:11px}.win{background:#123c32;color:#6ce5b6}.loss{background:#49232d;color:#ff91a2}.muted{color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted);font-size:13px}.lastresult{display:none;background:linear-gradient(120deg,#152a45,#172033);border:1px solid #365477;border-radius:14px;padding:16px;margin-top:14px}.lastresult.show{display:block}.lastresult .kicker{font-size:12px;color:var(--muted);margin-bottom:12px}.lastresult .value{font-size:30px;font-weight:900;color:var(--gold)}.lastresult .rankvalue{font-size:25px;font-weight:900;color:var(--green)}.lastresult .meta{font-size:12px;color:var(--muted);margin-top:8px}.lastresult .pair{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.records{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.record{background:var(--panel2);padding:12px;border-radius:11px}.record span{display:block;color:var(--muted);font-size:11px}.record b{font-size:19px}.note{font-size:11px;color:var(--muted);line-height:1.9}.modalbg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}.modal{max-width:520px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.modal pre{white-space:pre-wrap;line-height:1.8;color:#c7d5e7;font:12px Tahoma}.close{float:left}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start}.scorebig{font-size:34px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">MANI <span>2K</span> STATS</div><div class="sub">PERSONAL PERFORMANCE TRACKER · MY LEGACY</div></div><button class="secondary" onclick="showFormula()">فرمول امتیازدهی</button></header>
+<section class="hero"><div><h1>هر بازی، یک رکورد جدید.</h1><p>آمار مسابقه‌ات رو ثبت کن؛ سیستم خودش امتیاز MPS رو محاسبه و بازی‌ها رو رتبه‌بندی می‌کنه.</p></div><div class="scorebig" id="bestHero">— <small>/ 1000 بهترین امتیاز</small></div></section>
+<div class="grid"><section>
+<div class="card"><h2 id="formTitle">＋ ثبت مسابقه جدید</h2>
+<div class="sectionlabel">اطلاعات مسابقه</div><div class="fields">
+<div class="field"><label>حریف (مثلاً LAC)</label><input id="opp" maxlength="5" placeholder="LAC"></div>
+<div class="field"><label>امتیاز تیم من</label><input id="team" type="number" min="0" placeholder="102"></div>
+<div class="field"><label>امتیاز حریف</label><input id="other" type="number" min="0" placeholder="100"></div>
+</div>
+<div class="sectionlabel">آمار بازیکن</div><div class="fields">
+<div class="field"><label>PTS · امتیاز</label><input id="pts" type="number" min="0" value="0"></div>
+<div class="field"><label>REB · ریباند</label><input id="reb" type="number" min="0" value="0"></div>
+<div class="field"><label>AST · اسیست</label><input id="ast" type="number" min="0" value="0"></div>
+<div class="field"><label>STL · استیل</label><input id="stl" type="number" min="0" value="0"></div>
+<div class="field"><label>BLK · بلاک</label><input id="blk" type="number" min="0" value="0"></div>
+<div class="field"><label>TO · ترن‌اور</label><input id="to" type="number" min="0" value="0"></div>
+<div class="field"><label>OREB · آفنسیو ریباند</label><input id="oreb" type="number" min="0" value="0"></div>
+<div class="field"><label>FGM · فیلد گل موفق</label><input id="fgm" type="number" min="0" value="0"></div>
+<div class="field"><label>FGA · فیلد گل اقدام‌شده</label><input id="fga" type="number" min="0" value="0"></div>
+<div class="field"><label>3PM · سه‌امتیازی موفق</label><input id="tpm" type="number" min="0" value="0"></div>
+<div class="field"><label>3PA · سه‌امتیازی اقدام‌شده</label><input id="tpa" type="number" min="0" value="0"></div>
+<div class="field"><label>+/- · پلاس‌ماینس</label><input id="pm" type="number" value="0"></div>
+</div><div class="actions"><button id="saveBtn" onclick="saveGame()">ثبت بازی و محاسبه MPS</button><button class="secondary" onclick="resetForm()">پاک کردن فرم</button></div><div class="note" id="msg" aria-live="polite"></div></div>
+<div class="lastresult" id="lastResult" aria-live="polite"></div>
+<div class="card"><h2>🏅 Personal Records</h2><div class="records" id="records"></div></div>
+</section><section>
+<div class="card"><h2>📊 نمای کلی</h2><div class="stats" id="summary"></div></div>
+<div class="card"><h2>🏆 Best Performance</h2><div id="bestBox" class="empty">هنوز مسابقه‌ای ثبت نشده.</div></div>
+<div class="card"><h2>رتبه‌بندی بازی‌ها <span class="muted" id="count"></span></h2><div class="tablewrap"><table><thead><tr><th>رتبه</th><th>حریف</th><th>نتیجه</th><th>PTS</th><th>REB</th><th>AST</th><th>MPS</th><th>عملیات</th></tr></thead><tbody id="ranking"></tbody></table></div><div class="actions"><button class="secondary small" onclick="exportData()">خروجی گرفتن از داده‌ها</button><button class="secondary small" onclick="document.getElementById('importFile').click()">وارد کردن داده‌ها</button><input id="importFile" type="file" accept=".json,application/json" hidden onchange="importData(event)"></div><p class="note">داده‌ها در حافظه همین مرورگر ذخیره می‌شن. برای نگهداری نسخه پشتیبان، هر از گاهی خروجی JSON بگیر.</p></div>
+</section></div>
+</main><div class="modalbg" id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="modal"><button class="secondary small close" onclick="document.getElementById('modal').style.display='none'">بستن</button><h2>فرمول MPS · نسخه 1</h2><pre id="formulaText"></pre></div></div>
+<script>
+const ids=['pts','reb','ast','stl','blk','to','oreb','fgm','fga','tpm','tpa','pm'];
+let games=JSON.parse(localStorage.getItem('mani2k_games')||'[]'), editing=null;
+const $=id=>document.getElementById(id), num=id=>Number($(id).value||0);
+function sat(x,cap){return Math.pow(Math.max(0,Math.min(1,x/cap)),.88)}
+function score(g){
+ const positive=(x,cap,w)=>w*sat(x,cap);
+ const pct=(m,a)=>a?m/a:0;
+ const fg=pct(g.fgm,g.fga),tp=pct(g.tpm,g.tpa);
+ const fgScore=140*Math.pow(.4*sat(g.fgm,18)+.6*sat(fg,.70),.88);
+ const tpScore=100*Math.pow(.4*sat(g.tpm,9)+.6*sat(tp,.55),.88);
+ const toScore=80*(1-Math.pow(Math.min(g.to/8,1),.85));
+ const pmScore=100*Math.pow(Math.max(0,Math.min(1,(g.pm+20)/40)),.9);
+ return Math.round(positive(g.pts,50,180)+positive(g.reb,22,90)+positive(g.ast,15,110)+positive(g.stl,6,80)+positive(g.blk,8,80)+positive(g.oreb,8,40)+fgScore+tpScore+toScore+pmScore);
+}
+function saveGame(){
+ const opp=$('opp').value.trim().toUpperCase(),team=num('team'),other=num('other');
+ if(!opp||$('team').value===''||$('other').value===''){ $('msg').textContent='حریف و نتیجه مسابقه رو وارد کن.';return;}
+ const g={opp,team,other,result:team>other?'W':team<other?'L':'T',date:new Date().toISOString(),};
+ ids.forEach(id=>g[id]=num(id));
+ if(g.fgm>g.fga||g.tpm>g.tpa||g.tpa>g.fga){$('msg').textContent='تعداد شوت موفق نباید از اقدام‌شده بیشتر باشه؛ 3PA هم نباید از FGA بیشتر باشه.';return;}
+ if(g.tpm>g.fgm){$('msg').textContent='تعداد سه‌امتیازی موفق نمی‌تونه از کل فیلد گل موفق بیشتر باشه.';return;}
+ g.fgPct=g.fga?100*g.fgm/g.fga:0;g.tpPct=g.tpa?100*g.tpm/g.tpa:0;g.mps=score(g);
+ if(editing!==null){const oldId=editing;games=games.map(x=>x.id===oldId?{...g,id:oldId}:x);editing=null;}else{g.id=Date.now()+Math.random();games.push(g);}
+ localStorage.setItem('mani2k_games',JSON.stringify(games));const savedId=g.id;resetForm();render(savedId);$('msg').textContent='مسابقه با موفقیت ثبت شد.';
+}
+function resetForm(){editing=null;$('formTitle').textContent='＋ ثبت مسابقه جدید';$('saveBtn').textContent='ثبت بازی و محاسبه MPS';['opp','team','other',...ids].forEach(id=>$(id).value=ids.includes(id)?0:'');}
+function editGame(id){const g=games.find(x=>x.id===id);if(!g)return;editing=id;$('formTitle').textContent='ویرایش مسابقه';$('saveBtn').textContent='ذخیره تغییرات';$('opp').value=g.opp;$('team').value=g.team;$('other').value=g.other;ids.forEach(k=>$(k).value=g[k]);window.scrollTo({top:0,behavior:'smooth'});}
+function delGame(id){if(confirm('این مسابقه حذف بشه؟')){games=games.filter(x=>x.id!==id);localStorage.setItem('mani2k_games',JSON.stringify(games));render();}}
+function render(highlightId=null){
+ const sorted=[...games].sort((a,b)=>b.mps-a.mps);$('count').textContent='('+games.length+' بازی)';
+ const latest=highlightId!==null?games.find(g=>g.id===highlightId):games.reduce((a,b)=>!a||new Date(b.date)>new Date(a.date)?b:a,null);
+ const lastBox=$('lastResult');
+ if(latest){const rank=sorted.findIndex(g=>g.id===latest.id)+1;lastBox.className='lastresult show';lastBox.innerHTML=`<div class="kicker">نتیجه آخرین بازی ثبت‌شده</div><div class="pair"><div><div class="value">${latest.mps}<span style="font-size:13px;color:var(--muted)"> / 1000 MPS</span></div><div class="meta">حریف: <b>${latest.opp}</b> · نتیجه: ${latest.team}-${latest.other} · ${latest.result}</div></div><div style="text-align:center"><div class="rankvalue">#${rank}</div><div class="meta">رتبه در جدول از ${games.length} بازی</div></div></div>`;}else{lastBox.className='lastresult';lastBox.innerHTML='';}
+ $('bestHero').innerHTML=sorted.length?sorted[0].mps+' <small>/ 1000 بهترین امتیاز</small>':'— <small>/ 1000 بهترین امتیاز</small>';
+ $('summary').innerHTML=[['بازی‌های ثبت‌شده',games.length],['بهترین MPS',sorted[0]?.mps??'—'],['بردها',games.filter(g=>g.result==='W').length],['باخت‌ها',games.filter(g=>g.result==='L').length]].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ $('bestBox').innerHTML=sorted.length?`<div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:20px">${sorted[0].opp}</b><div class="muted" style="margin-top:7px">${sorted[0].team}–${sorted[0].other} · ${sorted[0].result}</div></div><div class="scorebig">${sorted[0].mps}<small>/1000</small></div></div>`:'هنوز مسابقه‌ای ثبت نشده.';
+ $('ranking').innerHTML=sorted.map((g,i)=>`<tr><td class="rank">#${i+1}</td><td><b>${g.opp}</b></td><td>${g.team}-${g.other} <span class="pill ${g.result==='W'?'win':'loss'}">${g.result}</span></td><td>${g.pts}</td><td>${g.reb}</td><td>${g.ast}</td><td><b>${g.mps}</b></td><td><button class="secondary small" onclick="editGame(${g.id})">ویرایش</button> <button class="danger small" onclick="delGame(${g.id})">حذف</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">اولین بازی‌ات رو ثبت کن!</td></tr>';
+ const recs=[['بیشترین امتیاز','pts'],['بیشترین ریباند','reb'],['بیشترین اسیست','ast'],['بیشترین استیل','stl'],['بیشترین بلاک','blk'],['بهترین FG%','fgPct'],['بهترین 3P%','tpPct'],['بهترین +/-','pm']];
+ $('records').innerHTML=recs.map(([label,k])=>{let best=games.length?games.reduce((a,b)=>b[k]>a[k]?b:a):null;return `<div class="record"><span>${label}</span><b>${best?(k.endsWith('Pct')?best[k].toFixed(1)+'%':(k==='pm'&&best[k]>0?'+':'')+best[k]):'—'}</b><span>${best?best.opp:''}</span></div>`}).join('');
+}
+function showFormula(){$('formulaText').textContent='MPS = مجموع ۱۰ بخش با سقف ۱۰۰۰\\n\\nPTS 180 (مرجع 50) · REB 90 (22) · AST 110 (15)\\nSTL 80 (6) · BLK 80 (8) · OREB 40 (8)\\nFG 140 · 3PT 100 · TO 80 · +/- 100\\n\\nآمار مثبت: وزن × min(1, آمار/مرجع)^0.88\\nFG: 40٪ تعداد FGM با مرجع 18 + 60٪ درصد FG با مرجع 70٪؛ سپس توان 0.88\\n3PT: 40٪ تعداد 3PM با مرجع 9 + 60٪ درصد 3P با مرجع 55٪؛ سپس توان 0.88\\nTO: 80 × (1 − min(TO/8,1)^0.85)\\n+/-: مقدار بین -20 و +20 به بازه صفر تا 100 تبدیل می‌شود، با توان 0.9\\n\\nاین نسخه پایه و قابل تنظیم است؛ پس از دیدن چند ده بازی واقعی می‌توانیم کالیبره‌اش کنیم.';$('modal').style.display='flex';}
+function exportData(){const blob=new Blob([JSON.stringify(games,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mani-2k-stats-backup.json';a.click();URL.revokeObjectURL(a.href);}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x))throw 0;games=x;localStorage.setItem('mani2k_games',JSON.stringify(games));render();alert('داده‌ها وارد شدند.');}catch{alert('فایل معتبر نیست.');}};r.readAsText(f);e.target.value='';}
+render();
+</script></body></html>
